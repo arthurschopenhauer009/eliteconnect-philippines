@@ -1,0 +1,700 @@
+eliteconnect-philippines<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EliteConnect Philippines - First Sugar Dating Platform</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #fafafa;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: #fff;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            padding: 1rem 0;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .nav-logo h2 {
+            color: #d4af37;
+            font-weight: 700;
+            font-size: 1.5rem;
+        }
+
+        .nav-logo h2::after {
+            content: "🇵🇭";
+            margin-left: 0.5rem;
+            font-size: 1rem;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #666;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: #d4af37;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #b8941f, #9e7c1a);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(212, 175, 55, 0.3);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #f8f9ff 0%, #fff8e7 100%);
+        }
+
+        .hero-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: #333;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+            line-height: 1.6;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #d4af37;
+            border: 2px solid #d4af37;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: #d4af37;
+            color: white;
+        }
+
+        .membership-note {
+            background: rgba(212, 175, 55, 0.1);
+            padding: 1rem;
+            border-radius: 10px;
+            border-left: 4px solid #d4af37;
+            margin-bottom: 1.5rem;
+        }
+
+        .membership-note p {
+            margin: 0;
+            font-size: 0.95rem;
+            color: #666;
+        }
+
+        .member-types {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+        }
+
+        .member-type {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255, 255, 255, 0.8);
+            padding: 0.75rem 1.5rem;
+            border-radius: 25px;
+            border: 2px solid rgba(212, 175, 55, 0.3);
+            font-weight: 500;
+            color: #333;
+        }
+
+        .type-icon {
+            font-size: 1.2rem;
+        }
+
+        .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .hero-placeholder {
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 20px 40px rgba(212, 175, 55, 0.2);
+        }
+
+        .placeholder-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Member Previews */
+        .member-previews {
+            padding: 80px 0;
+            background: white;
+        }
+
+        .member-previews h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .preview-subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .member-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .member-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.2);
+        }
+
+        .member-photo {
+            height: 300px;
+            background: linear-gradient(45deg, #d4af37, #b8941f);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 4rem;
+            position: relative;
+        }
+
+        .member-info {
+            padding: 1.5rem;
+        }
+
+        .member-name {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .member-details {
+            color: #666;
+            margin-bottom: 1rem;
+        }
+
+        .member-badge {
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 15px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            display: inline-block;
+        }
+
+        .join-cta {
+            text-align: center;
+            padding: 2rem;
+            background: rgba(212, 175, 55, 0.05);
+            border-radius: 15px;
+        }
+
+        .join-cta h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.8rem;
+        }
+
+        .join-cta p {
+            color: #666;
+            margin-bottom: 2rem;
+        }
+
+        /* Features */
+        .features-preview {
+            padding: 80px 0;
+            background: #f8f9ff;
+        }
+
+        .features-preview h2 {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #333;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: transform 0.3s ease;
+            border: 1px solid rgba(212, 175, 55, 0.1);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .feature-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            padding: 80px 0;
+            background: linear-gradient(135deg, #d4af37, #b8941f);
+            color: white;
+            text-align: center;
+        }
+
+        .cta-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .cta-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+
+        .cta-section .btn-primary {
+            background: white;
+            color: #d4af37;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+        }
+
+        .cta-section .btn-primary:hover {
+            background: #f5f5f5;
+            transform: translateY(-2px);
+        }
+
+        .exclusivity-note {
+            margin-top: 1.5rem;
+        }
+
+        .exclusivity-note p {
+            font-size: 0.9rem;
+            opacity: 0.8;
+            font-style: italic;
+        }
+
+        /* Footer */
+        .footer {
+            background: #333;
+            color: white;
+            padding: 3rem 0 1rem;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            color: #d4af37;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section h4 {
+            color: white;
+            margin-bottom: 1rem;
+        }
+
+        .footer-section p {
+            color: #ccc;
+            line-height: 1.6;
+        }
+
+        .footer-section ul {
+            list-style: none;
+            padding: 0;
+        }
+
+        .footer-section ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        .footer-section ul li a {
+            color: #ccc;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .footer-section ul li a:hover {
+            color: #d4af37;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid #555;
+            color: #ccc;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero-container {
+                grid-template-columns: 1fr;
+                text-align: center;
+            }
+            
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .member-types {
+                flex-direction: column;
+                align-items: center;
+                gap: 1rem;
+            }
+
+            .nav-menu {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>EliteConnect</h2>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item">
+                    <a href="#" class="nav-link active">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#members" class="nav-link">Browse Members</a>
+                </li>
+                <li class="nav-item">
+                    <a href="#features" class="nav-link">Features</a>
+                </li>
+                <li class="nav-item">
+                    <a href="register.html" class="btn-primary">Join FREE</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        <section class="hero">
+            <div class="hero-container">
+                <div class="hero-content">
+                    <h1>Philippines' First Premium Sugar Dating Platform</h1>
+                    <p>Connecting successful, generous Filipinos with attractive, ambitious partners seeking mutually beneficial relationships. Now launching with FREE membership!</p>
+                    <div class="hero-buttons">
+                        <a href="register.html" class="btn-primary">Join FREE Now</a>
+                        <a href="#members" class="btn-secondary">Browse Members</a>
+                    </div>
+                    <div class="membership-note">
+                        <p>🇵🇭 <strong>FREE Launch Offer</strong> - Limited time for Philippines founding members</p>
+                    </div>
+                    <div class="member-types">
+                        <div class="member-type">
+                            <span class="type-icon">👔</span>
+                            <span>Sugar Daddies</span>
+                        </div>
+                        <div class="member-type">
+                            <span class="type-icon">💃</span>
+                            <span>Sugar Babies</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="hero-placeholder">
+                        <div class="placeholder-icon">🇵🇭</div>
+                        <p>First in Philippines</p>
+                        <small style="opacity: 0.8; font-size: 0.9rem;">FREE Membership Launch</small>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="member-previews" id="members">
+            <div class="container">
+                <h2>Meet Our Elite Members</h2>
+                <p class="preview-subtitle">Successful Sugar Daddies and attractive Sugar Babies already waiting for you</p>
+                
+                <div class="member-grid">
+                    <!-- Sugar Daddy Profiles -->
+                    <div class="member-card">
+                        <div class="member-photo">👨‍💼</div>
+                        <div class="member-info">
+                            <div class="member-name">Miguel, 42</div>
+                            <div class="member-details">CEO • Manila • ₱500K+/month</div>
+                            <span class="member-badge">Verified Sugar Daddy</span>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-photo">🤵</div>
+                        <div class="member-info">
+                            <div class="member-name">Carlos, 38</div>
+                            <div class="member-details">Entrepreneur • Cebu • ₱300K+/month</div>
+                            <span class="member-badge">Verified Sugar Daddy</span>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-photo">👨‍💼</div>
+                        <div class="member-info">
+                            <div class="member-name">Antonio, 45</div>
+                            <div class="member-details">Business Owner • BGC • ₱800K+/month</div>
+                            <span class="member-badge">Premium Member</span>
+                        </div>
+                    </div>
+
+                    <!-- Sugar Baby Profiles -->
+                    <div class="member-card">
+                        <div class="member-photo">👩</div>
+                        <div class="member-info">
+                            <div class="member-name">Isabella, 24</div>
+                            <div class="member-details">Model • Makati • Looking for generous partner</div>
+                            <span class="member-badge">Verified Sugar Baby</span>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-photo">💃</div>
+                        <div class="member-info">
+                            <div class="member-name">Sofia, 26</div>
+                            <div class="member-details">Student • UP Diliman • Seeking mentorship</div>
+                            <span class="member-badge">Verified Sugar Baby</span>
+                        </div>
+                    </div>
+
+                    <div class="member-card">
+                        <div class="member-photo">👩</div>
+                        <div class="member-info">
+                            <div class="member-name">Maria, 23</div>
+                            <div class="member-details">Professional • Ortigas • Ambitious & elegant</div>
+                            <span class="member-badge">New Member</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="join-cta">
+                    <h3>Join 500+ Elite Members</h3>
+                    <p>Connect with verified Sugar Daddies and Sugar Babies across the Philippines</p>
+                    <a href="register.html" class="btn-primary">Start Your Journey FREE</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="features-preview" id="features">
+            <div class="container">
+                <h2>Why Choose EliteConnect Philippines?</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">🆓</div>
+                        <h3>FREE Membership Launch</h3>
+                        <p>Be among the first in the Philippines! Join now with completely FREE access to all premium features during our founding member launch.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💰</div>
+                        <h3>Sugar Daddy Arrangements</h3>
+                        <p>Connect with successful Filipino businessmen, entrepreneurs, and professionals seeking generous relationships with attractive companions.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🌺</div>
+                        <h3>Local Filipino Community</h3>
+                        <p>Designed specifically for Filipinos - meet verified locals in Manila, Cebu, Davao, and across the Philippines with cultural understanding.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section" id="register">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Join Philippines' First Sugar Dating Platform</h2>
+                    <p>Be a founding member! FREE access to connect with verified Sugar Daddies and Sugar Babies across the Philippines.</p>
+                    <a href="register.html" class="btn-primary">Join FREE - Limited Time</a>
+                    <div class="exclusivity-note">
+                        <p><em>🇵🇭 Philippines Launch Special • FREE Forever for Early Members • No Credit Card Required</em></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>EliteConnect Philippines</h3>
+                    <p>First premium sugar dating platform designed specifically for Filipino sugar relationships.</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="#">How It Works</a></li>
+                        <li><a href="#">Success Stories</a></li>
+                        <li><a href="#">Safety Tips</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Help Center</a></li>
+                        <li><a href="#">Contact Us</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2025 EliteConnect Philippines. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Smooth scrolling for anchor links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Member card hover effects
+        document.querySelectorAll('.member-card').forEach(card => {
+            card.addEventListener('mouseenter', function() {
+                this.style.transform = 'translateY(-10px)';
+            });
+            
+            card.addEventListener('mouseleave', function() {
+                this.style.transform = 'translateY(-5px)';
+            });
+        });
+
+        console.log('🇵🇭 EliteConnect Philippines - Sugar Dating Platform MVP');
+    </script>
+</body>
+</html>
