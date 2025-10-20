@@ -1,0 +1,30 @@
+{
+  "name": "eliteconnect-philippines",
+  "version": "1.0.0",
+  "description": "Philippines' First Premium Sugar Dating Platform",
+  "main": "index.html",
+  "scripts": {
+    "start": "python -m http.server 8000",
+    "dev": "python -m http.server 8000",
+    "build": "echo 'No build process needed for static HTML'",
+    "test": "echo 'No tests specified'"
+  },
+  "keywords": [
+    "sugar-dating",
+    "philippines",
+    "dating-platform",
+    "filipino",
+    "relationships"
+  ],
+  "author": "EliteConnect Philippines Team",
+  "license": "UNLICENSED",
+  "private": true,
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/your-username/eliteconnect-philippines.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-username/eliteconnect-philippines/issues"
+  },
+  "homepage": "https://github.com/your-username/eliteconnect-philippines#readme"
+}
